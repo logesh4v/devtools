@@ -102,7 +102,15 @@ SUBAGENT_SCOPABLE_TOOLS = frozenset(
 # nothing: `think`, `todo_write`, and the memory write tools `add_memory` / `add_personal_memory`
 # (long-term memory is written only by extraction).
 SUBAGENT_UNGATED_TOOLS = frozenset(
-    {"skills", "todo_write", "search_memory", "think", "add_memory", "add_personal_memory", "web_search"}
+    {
+        "skills",
+        "todo_write",
+        "search_memory",
+        "think",
+        "add_memory",
+        "add_personal_memory",
+        "web_search",
+    }
 )
 # Harness builtins every agent keeps whatever its scope: read-only lookups, like the docs MCP.
 UNSCOPED_BUILTIN_TOOLS = frozenset({"web_search"})
@@ -401,7 +409,9 @@ SANDBOX_TTL_SCHEDULE_PREFIX = "ttl-"
 SANDBOX_TTL_SCHEDULE_HASH_CHARS = 40
 # The Scheduler universal target: the bedrock-agentcore data-plane API, called by Scheduler itself
 # (no Lambda). Service = the AWS SDK service identifier, action = camelCase API name.
-SANDBOX_TTL_TARGET_ARN = "arn:aws:scheduler:::aws-sdk:bedrockagentcore:deleteCapacityProviderSession"
+SANDBOX_TTL_TARGET_ARN = (
+    "arn:aws:scheduler:::aws-sdk:bedrockagentcore:deleteCapacityProviderSession"
+)
 # Target retries (Scheduler: 0-185 attempts; 60-86400 s event age).
 SANDBOX_TTL_RETRY_ATTEMPTS = 5
 SANDBOX_TTL_RETRY_MAX_AGE_SECONDS = 6 * 3600
