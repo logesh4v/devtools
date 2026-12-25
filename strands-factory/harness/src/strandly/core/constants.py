@@ -6,6 +6,8 @@ Everything here is a deliberate decision, not a knob. What varies by deployment 
 
 from __future__ import annotations
 
+import os
+
 # --- model: harness model strings ("provider/name"); the harness and the SDK's model info supply
 # thinking, caching, output and context limits ---
 #: The top agent runs the harness default model (``strands_harness.defaults.DEFAULT_MODEL``,
@@ -18,11 +20,22 @@ EFFORT_DEFAULT = "medium"
 MODEL_TIER_DEFAULT = "default"
 MODEL_TIERS: dict[str, tuple[str | None, str | None]] = {
     "default": (None, None),
-    "fast": ("bedrock/global.anthropic.claude-haiku-5-5", "off"),
-    "advanced": ("bedrock/global.anthropic.claude-fable-5-2", "max"),
+    "fast": (
+        os.environ.get("STRANDLY_FAST_MODEL", "bedrock/global.anthropic.claude-haiku-5-5"),
+        os.environ.get("STRANDLY_FAST_EFFORT", "off"),
+    ),
+    "advanced": (
+        os.environ.get("STRANDLY_ADVANCED_MODEL", "bedrock/global.anthropic.claude-fable-5-2"),
+        os.environ.get("STRANDLY_ADVANCED_EFFORT", "max"),
+    ),
 }
+#: Defaults are Claude. Accounts without Claude access can override the tiers with
+#: STRANDLY_FAST_MODEL / _EFFORT, STRANDLY_ADVANCED_MODEL / _EFFORT and STRANDLY_WEB_FETCH_MODEL
+#: (for example ``bedrock/global.amazon.ergo-1.0``).
 #: The web_fetch summarizer (the harness default for Bedrock is an older Haiku).
-WEB_FETCH_MODEL = "bedrock/global.anthropic.claude-haiku-5-5"
+WEB_FETCH_MODEL = os.environ.get(
+    "STRANDLY_WEB_FETCH_MODEL", "bedrock/global.anthropic.claude-haiku-5-5"
+)
 #: A chat's ``model`` / ``effort`` payload keys and length limits. The harness model resolution is
 #: the only judge of a choice; these limits only keep oversize text out of logs and the ledger.
 CHAT_MODEL_KEY = "model"
